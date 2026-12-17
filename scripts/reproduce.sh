@@ -193,7 +193,7 @@ def dc(*args, input_bytes=None, timeout=120):
 PY
 export PYTHONPATH="$TMP_DIR"
 
-echo "=== [1] Layer 1: the shipped policy does not deny the coders that reach files, the network or scripts ==="
+echo "=== [1] Layer 1: the shipped policy does not deny the scripting coder and the coders that reach files ==="
 docker compose exec -T web bash -c 'MAGICK_CONFIGURE_PATH=/app/labimg/policy identify -list policy' > "$TMP_DIR/listing_shipped.txt"
 python3 - "$TMP_DIR/listing_shipped.txt" <<'PY'
 import sys
@@ -213,7 +213,11 @@ if eff == "none":
 path_rule = k.last_rights(shipped, "path", "@/tmp/list.txt")
 print(f"  shipped policy loads {len(shipped)} rules; {len(missing)} of {len(k.REQUIRED_CODERS)} coders are not denied "
       f"(e.g. {', '.join(missing[:6])} ...); '@' indirection in the shipped file: {path_rule or 'no rule'}")
-print("REPRODUCED Layer 1: the shipped policy only denies PostScript/PDF readers; MSL and the file/network coders stay allowed")
+open_now = [c for c in k.REQUIRED_CODERS if k.last_rights(all_rules, "coder", c) != "none"]
+denied_by_system = [c for c in missing if c not in open_now]
+print(f"  together with the distribution's system policy (which denies {', '.join(denied_by_system) or 'none of them'}), "
+      f"{len(open_now)} of {len(k.REQUIRED_CODERS)} coders stay allowed (e.g. {', '.join(open_now[:6])} ...)")
+print("REPRODUCED Layer 1: the shipped policy only denies PostScript/PDF readers; MSL and other file-reaching coders stay allowed")
 PY
 
 echo "=== [2] Layer 2: only the thumbnail path passes the shipped policy to the image tool ==="
