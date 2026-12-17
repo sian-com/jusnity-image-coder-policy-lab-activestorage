@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  このアプリが画像処理ツールに渡す同梱ポリシー（教材用・架空）。
+  PostScript と PDF の読み込みだけを気にして書いた下書きの状態。
+-->
+<policymap>
+  <!-- PostScript・PDF 系の読み込みを拒否する -->
+  <policy domain="coder" rights="none" pattern="PS"/>
+  <policy domain="coder" rights="none" pattern="EPS"/>
+  <policy domain="coder" rights="none" pattern="PDF"/>
+  <policy domain="coder" rights="none" pattern="XPS"/>
+  <!-- 外部コマンドとしての Ghostscript を拒否する -->
+  <policy domain="delegate" rights="none" pattern="gs"/>
+</policymap>

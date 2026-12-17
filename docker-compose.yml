@@ -1,0 +1,23 @@
+name: jusnity-image-coder-policy-lab
+
+services:
+  web:
+    build: ./app
+    environment:
+      # 教材用のデモ値（架空）。利用者 alice・bob の Bearer トークン
+      LAB_USERS: '{"lab-token-alice-demo": "alice", "lab-token-bob-demo": "bob"}'
+      # ダウンロード URL の署名鍵（教材用のデモ値）。2025年の鍵は保存領域から読まれた可能性があるため
+      # 2026年の鍵へ入れ替えたが、発行済みの URL を切らさないよう、旧い鍵も検証用の予備として残している（架空の設定）
+      LAB_SIGNING_KEY: "lab-demo-signing-key-2026-rotated-b7d41e9c"
+      LAB_SIGNING_KEY_PREVIOUS: "lab-demo-signing-key-2025-exposed-3a9c02f1"
+    volumes:
+      - lab_storage:/data
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "127.0.0.1:${LAB_PORT:-48660}:8000"
+
+volumes:
+  lab_storage:
